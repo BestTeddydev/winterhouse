@@ -4,6 +4,7 @@ import { formatCurrency } from '@/lib/utils'
 import type { PriceBreakdown } from '@/lib/bookingForm'
 import { DiscountInputs, discountLabel } from './DiscountSection'
 import { FieldLabel, FormSection, INPUT_CLASS } from './ui'
+import NumberInput from '@/components/NumberInput'
 
 interface Props {
   price: PriceBreakdown
@@ -44,13 +45,12 @@ export default function PriceAdjustSection({ price, includeVat, discount, discou
 
         <div>
           <FieldLabel htmlFor="totalPrice">ราคารวมสุดท้าย (บาท) *</FieldLabel>
-          <input
+          <NumberInput
             id="totalPrice"
-            type="number"
-            min="0"
-            step="0.01"
+            min={0}
+            decimal
             value={totalPrice}
-            onChange={(e) => onTotalPriceChange(parseFloat(e.target.value) || 0)}
+            onChange={onTotalPriceChange}
             className={`${INPUT_CLASS} font-semibold`}
             required
           />

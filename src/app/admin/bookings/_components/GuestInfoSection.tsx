@@ -1,5 +1,6 @@
 import { User } from 'lucide-react'
 import { FieldLabel, FormSection, INPUT_CLASS } from './ui'
+import NumberInput from '@/components/NumberInput'
 
 export interface GuestInfo {
   guestName: string
@@ -56,12 +57,12 @@ export default function GuestInfoSection({ value, onChange }: Props) {
 
         <div>
           <FieldLabel htmlFor="guestCount">จำนวนคน</FieldLabel>
-          <input
+          <NumberInput
             id="guestCount"
-            type="number"
-            min="1"
+            min={1}
+            stepper
             value={value.guestCount}
-            onChange={(e) => onChange({ guestCount: parseInt(e.target.value) || 1 })}
+            onChange={(guestCount) => onChange({ guestCount })}
             className={INPUT_CLASS}
           />
         </div>

@@ -2,6 +2,7 @@ import { formatCurrency } from '@/lib/utils'
 import { addOnTotal } from '@/lib/bookingPrice'
 import { addOnRateSuffix } from '@/lib/bookingDisplay'
 import type { AddOnOption, SelectedAddOn } from '@/lib/bookingForm'
+import NumberInput from '@/components/NumberInput'
 
 interface Props {
   addOns: AddOnOption[]
@@ -51,12 +52,13 @@ export default function AddOnOptions({ addOns, selected, total, nights, onToggle
                   {chosen && (
                     <div className="mt-3 ml-8 flex items-center gap-2">
                       <label className="text-sm text-gray-700">จำนวน:</label>
-                      <input
-                        type="number"
-                        min="1"
+                      <NumberInput
+                        aria-label={`จำนวน ${addOn.name}`}
+                        min={1}
+                        stepper
                         value={chosen.quantity}
-                        onChange={(e) => onQuantityChange(addOn._id, parseInt(e.target.value) || 1)}
-                        className="w-20 px-3 py-1 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900"
+                        onChange={(quantity) => onQuantityChange(addOn._id, quantity)}
+                        className="w-16 px-3 py-1 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900"
                       />
                       <span className="text-sm text-gray-600">
                         {unit}

@@ -3,6 +3,7 @@ import { Minus, Plus, Users } from 'lucide-react'
 import { formatCurrency } from '@/lib/utils'
 import { minGuests, type BookableCampingBlock } from '@/lib/bookingForm'
 import { SelectCheckbox } from './ui'
+import NumberInput from '@/components/NumberInput'
 
 interface Props {
   block: BookableCampingBlock
@@ -64,13 +65,12 @@ export default function CampingBlockOptionCard({ block, guestCount, nights, onTo
           </button>
           <div className="flex-1 text-center">
             <div className="flex items-center justify-center gap-1">
-              <input
+              <NumberInput
                 id={`guests-${block.id}`}
-                type="number"
                 min={minGuests(block)}
                 max={block.maxCapacity}
                 value={guests}
-                onChange={(e) => onGuestsChange(parseInt(e.target.value) || minGuests(block))}
+                onChange={onGuestsChange}
                 className="w-16 text-center text-2xl font-bold text-gray-900 bg-gray-50 border-2 border-gray-300 rounded-lg px-2 py-1 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 focus:bg-white transition-all"
               />
               <span className="text-base font-semibold text-gray-900">คน</span>

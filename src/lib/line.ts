@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { countNights } from '@/lib/bookingPrice'
+import { bookingNumber } from '@/lib/bookingDisplay'
 
 const LINE_MESSAGING_API_URL = 'https://api.line.me/v2/bot/message/push'
 
@@ -134,7 +135,7 @@ ${booking.discountAmount > 0 ? `ส่วนลด: ฿${booking.discountAmount.
 
 📊 สถานะ: ${statusText(booking.status)}
 
-🆔 เลขที่การจอง: ${booking._id?.toString().slice(-8) || 'N/A'}
+🆔 เลขที่การจอง: ${bookingNumber(booking._id)}
 
 นโยบายการยกเลิก / เปลี่ยนแปลง: 
 - การเปลี่ยนวันเข้าพัก: ต้องแจ้งล่วงหน้าก่อนอย่างน้อย 15 วัน เพื่อขอเปลี่ยนวันเข้าพัก (สามารถเปลี่ยนได้เพียง 1 ครั้ง)
@@ -191,7 +192,7 @@ export function formatPaymentThankYouMessage(booking: any, payment: any) {
 เช็คอิน: ${checkInDate}
 เช็คเอาท์: ${checkOutDate}
 จำนวนคืน: ${Math.ceil((new Date(booking.checkOut).getTime() - new Date(booking.checkIn).getTime()) / (1000 * 60 * 60 * 24))} คืน
-เลขที่การจอง: ${booking._id}
+เลขที่การจอง: ${bookingNumber(booking._id)}
 
 นโยบายการยกเลิก / เปลี่ยนแปลง: 
 - การเปลี่ยนวันเข้าพัก: ต้องแจ้งล่วงหน้าก่อนอย่างน้อย 15 วัน เพื่อขอเปลี่ยนวันเข้าพัก (สามารถเปลี่ยนได้เพียง 1 ครั้ง)
@@ -255,7 +256,7 @@ ${CUSTOMER_STATUS_NOTE[booking.status] ?? ''}
 📋 รายละเอียดการจอง:
 ${items ? `🏠 ${items}\n` : ''}เช็คอิน: ${date(booking.checkIn)}
 เช็คเอาท์: ${date(booking.checkOut)}
-🆔 เลขที่การจอง: ${booking._id?.toString().slice(-8) || 'N/A'}
+🆔 เลขที่การจอง: ${bookingNumber(booking._id)}
 
 📞 หากมีคำถาม กรุณาติดต่อเราได้ที่:
 📧 ${process.env.ADMIN_EMAIL || 'baanlomnowcafeandcamping@gmail.com'}

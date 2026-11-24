@@ -1,6 +1,7 @@
 import { DollarSign } from 'lucide-react'
 import { formatCurrency } from '@/lib/utils'
 import { FieldLabel, FormSection, INPUT_CLASS } from './ui'
+import NumberInput from '@/components/NumberInput'
 
 interface Props {
   discount: number
@@ -40,14 +41,13 @@ export function DiscountInputs({ discount, discountAmount, onChange }: Pick<Prop
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
         <FieldLabel htmlFor="discount">ส่วนลด (เปอร์เซ็นต์)</FieldLabel>
-        <input
+        <NumberInput
           id="discount"
-          type="number"
-          min="0"
-          max="100"
-          step="0.01"
+          min={0}
+          max={100}
+          decimal
           value={discount}
-          onChange={(e) => onChange('percent', parseFloat(e.target.value) || 0)}
+          onChange={(n) => onChange('percent', n)}
           className={INPUT_CLASS}
           placeholder="0"
         />
@@ -56,13 +56,12 @@ export function DiscountInputs({ discount, discountAmount, onChange }: Pick<Prop
 
       <div>
         <FieldLabel htmlFor="discountAmount">ส่วนลด (จำนวนเงิน)</FieldLabel>
-        <input
+        <NumberInput
           id="discountAmount"
-          type="number"
-          min="0"
-          step="0.01"
+          min={0}
+          decimal
           value={discountAmount}
-          onChange={(e) => onChange('amount', parseFloat(e.target.value) || 0)}
+          onChange={(n) => onChange('amount', n)}
           className={INPUT_CLASS}
           placeholder="0"
         />

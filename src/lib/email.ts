@@ -1,4 +1,5 @@
 import { Resend } from 'resend'
+import { bookingNumber } from '@/lib/bookingDisplay'
 
 // Only create Resend client if RESEND_API_KEY is available
 let resend: Resend | null = null
@@ -86,7 +87,7 @@ export function formatPaymentNotificationEmail(booking: any, payment: any) {
           
           <div class="info-box">
             <h3>💳 ข้อมูลการชำระเงิน</h3>
-            <p><strong>เลขที่การจอง:</strong> ${booking._id}</p>
+            <p><strong>เลขที่การจอง:</strong> ${bookingNumber(booking._id)}</p>
             <p><strong>วันที่ชำระ:</strong> ${paymentDate}</p>
             <p><strong>ประเภทการชำระ:</strong> ${payment.paymentType === 'FULL' ? 'ชำระเต็มจำนวน' : payment.paymentType === 'PARTIAL' ? 'ชำระบางส่วน' : 'ชำระส่วนที่เหลือ'}</p>
             <p><strong>จำนวนเงิน:</strong> <span class="amount">฿${payment.totalAmount.toLocaleString()}</span></p>

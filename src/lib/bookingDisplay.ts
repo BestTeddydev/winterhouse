@@ -1,5 +1,10 @@
 // How a booking is described in lists (rooms, camping blocks, prices)
 
+/** Booking number shown to people: "#" and the last 8 characters of the id, the same in the app and in messages */
+export function bookingNumber(id: unknown): string {
+  return id ? `#${String(id).slice(-8)}` : 'N/A'
+}
+
 /** Room names of a booking (multi-room or legacy single room) */
 export function roomNames(booking: any): string | null {
   if (booking.rooms?.length) return booking.rooms.map((r: any) => r?.name || 'N/A').join(', ')
