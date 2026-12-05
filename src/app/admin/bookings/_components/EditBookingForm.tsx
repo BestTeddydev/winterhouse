@@ -20,6 +20,7 @@ import PriceAdjustSection from './PriceAdjustSection'
 import RoomOptionCard from './RoomOptionCard'
 import StayDatesSection from './StayDatesSection'
 import { FormSection } from './ui'
+import { useHolidays } from '@/hooks/useHolidays'
 
 interface EditBookingDraft extends PricingInputs {
   guestName: string
@@ -55,6 +56,7 @@ function draftFromBooking(booking: any, catalog: Catalog): EditBookingDraft {
 }
 
 export default function EditBookingForm({ id, booking, catalog }: { id: string; booking: any; catalog: Catalog }) {
+  useHolidays()
   const router = useRouter()
   // Customers paid VAT on top; bookings made by staff don't include it
   const includeVat = !booking.isManualBooking

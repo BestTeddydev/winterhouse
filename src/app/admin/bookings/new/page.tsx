@@ -18,6 +18,7 @@ import StayDatesSection from '../_components/StayDatesSection'
 import { priceBreakdown, selectionPayload, type PricingInputs } from '@/lib/bookingForm'
 import { useBookingCatalog } from '../_lib/useBookingCatalog'
 import { useBookingDraft } from '../_lib/useBookingDraft'
+import { useHolidays } from '@/hooks/useHolidays'
 
 interface NewBookingDraft extends PricingInputs {
   guestName: string
@@ -57,6 +58,7 @@ async function uploadSlip(file: File): Promise<string> {
 
 /** A booking the guest arranged by phone/LINE; staff record it as already CONFIRMED */
 export default function NewBooking() {
+  useHolidays()
   const router = useRouter()
   const { staff } = useIsStaff()
   const catalog = useBookingCatalog(staff)

@@ -24,9 +24,11 @@ import SameStayNotice from './_components/SameStayNotice'
 import { bookingQuery, parseBookingRequest, type BookingRequest } from './_lib/bookingRequest'
 import { sameDates, separateBookings, unpaidBookingOf, withBooking, withoutItem, type StayBooking } from './_lib/sameStay'
 import { useBookingItems } from './_lib/useBookingItems'
+import { useHolidays } from '@/hooks/useHolidays'
 
 /** Confirms what was picked on the rooms page, collects guest details and continues to payment */
 function NewBooking() {
+  useHolidays()
   const router = useRouter()
   const searchParams = useSearchParams()
   const { data: session, status } = useSession()

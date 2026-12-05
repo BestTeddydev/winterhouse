@@ -19,6 +19,7 @@ import SelectionSummary from './_components/SelectionSummary'
 import { checkOutDate, isLocked, isNightBooked, isRoomAvailable, roomMedia, roomStayPrice } from './_lib/stay'
 import type { BuildingHotspot, CampingBlock, MapType, Room, RoomAvailability, SelectedCampingBlock } from './_lib/types'
 import { useRoomsData } from './_lib/useRoomsData'
+import { useHolidays } from '@/hooks/useHolidays'
 
 const todayKey = () => {
   const today = new Date()
@@ -26,6 +27,7 @@ const todayKey = () => {
 }
 
 export default function RoomsPage() {
+  useHolidays()
   const { data: session } = useSession()
   const router = useRouter()
 

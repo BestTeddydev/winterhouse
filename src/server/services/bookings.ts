@@ -13,6 +13,7 @@ import { badRequest, notFound } from '../errors'
 import type { CreateBookingInput, ListBookingsQuery, ManualBookingInput, UpdateBookingInput } from '../schemas/bookings'
 import { closeCheckout } from '@/lib/stripe'
 import { assertAvailable, claimStay, holdEndsAt, newHoldExpiry, StayRange } from './availability'
+import { holidayDates } from './holidays'
 import { notifyBookingStatusChange, notifyOwnersOfBooking } from './notifications'
 
 const ROOM_FIELDS = 'name description price capacity imageUrls'
@@ -185,9 +186,10 @@ export async function createBooking(input: CreateBookingInput, session: Session)
 
   // --- price (server-side only) ---
   const nights = countNights(range.checkIn, range.checkOut)
+  const holidays = await holidayDates()
   const roomPrices = rooms.map((room: any) => ({
     roomId: room._id,
-    price: calculateRoomPriceRange(room, range.checkIn, range.checkOut).totalPrice,
+    price: calculateRoomPriceRange(room, range.checkIn, range.checkOut, holidays).totalPrice,
   }))
   const accommodationTotal =
     roomPrices.reduce((sum, r) => sum + r.price, 0) +
@@ -456,10 +458,10 @@ export async function updateBooking(id: string, input: UpdateBookingInput) {
 /** Price of each room for the whole stay, in the shape bookings keep it (`rooms`) */
 async function stayPrices(roomIds: string[], checkIn: Date, checkOut: Date) {
   if (!roomIds.length) return []
-  const rooms = await Room.find({ _id: { $in: roomIds } })
+  const [rooms, holidays] = await Promise.all([Room.find({ _id: { $in: roomIds } }), holidayDates()])
   return roomIds.flatMap((roomId) => {
     const room = rooms.find((r: any) => String(r._id) === String(roomId))
-    return room ? [{ roomId, price: calculateRoomPriceRange(room, checkIn, checkOut).totalPrice }] : []
+    return room ? [{ roomId, price: calculateRoomPriceRange(room, checkIn, checkOut, holidays).totalPrice }] : []
   })
 }
 

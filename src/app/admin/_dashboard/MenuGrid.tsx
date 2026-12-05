@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Calendar, Home, Lock, MapPin, Package, TentIcon, TrendingUp, UserCheck } from 'lucide-react'
+import { Calendar, CalendarDays, Home, Lock, MapPin, Package, TentIcon, TrendingUp, UserCheck } from 'lucide-react'
 import type { AdminDashboardData } from './types'
 
 function attendanceNote({ pending, today, approvedToday }: AdminDashboardData['attendance']) {
@@ -17,6 +17,7 @@ export default function MenuGrid({ data }: { data: AdminDashboardData | null }) 
     { title: 'จัดการห้องพัก', description: 'เพิ่ม แก้ไข ลบห้องพัก และจัดการ hotspots', href: '/admin/rooms', icon: Home, color: 'bg-gradient-to-br from-blue-500 to-blue-600', note: data ? `${data.rooms.active}/${data.rooms.total} ห้องเปิดใช้งาน` : loading },
     { title: 'แผนผังที่ดินและอาคาร', description: 'จัดการแผนผังและระบุตำแหน่งอาคาร', href: '/admin/site-map', icon: MapPin, color: 'bg-gradient-to-br from-purple-500 to-purple-600', note: 'แผนผังและ Hotspots' },
     { title: 'จัดการการเช็คอินพนักงาน', description: 'อนุมัติหรือปฏิเสธการเช็คอินของพนักงาน', href: '/admin/employee/attendance', icon: UserCheck, color: 'bg-gradient-to-br from-teal-500 to-teal-600', note: data ? attendanceNote(data.attendance) : 'จัดการการเช็คอิน' },
+    { title: 'จัดการวันหยุด', description: 'กำหนดวันที่คิดราคาวันหยุดนักขัตฤกษ์', href: '/admin/holidays', icon: CalendarDays, color: 'bg-gradient-to-br from-rose-500 to-rose-600', note: 'วันหยุดและวันชดเชย' },
     { title: 'จัดการอ๊อฟชั่นเสริม', description: 'เพิ่ม แก้ไข หรือลบอ๊อฟชั่นเสริม', href: '/admin/addons', icon: Package, color: 'bg-gradient-to-br from-orange-500 to-orange-600', note: data?.addOns.total ? `${data.addOns.active}/${data.addOns.total} เปิดใช้งาน` : 'จัดการอ๊อฟชั่นเสริม' },
     { title: 'จัดการบล็อคกางเต๊นท์', description: 'เพิ่ม แก้ไข หรือลบบล็อคกางเต๊นท์', href: '/admin/camping-blocks', icon: TentIcon, color: 'bg-gradient-to-br from-green-500 to-green-600', note: 'จัดการบล็อคกางเต๊นท์' },
     { title: 'ล็อคห้องไม่ให้จอง', description: 'ล็อคห้องไม่ให้จองในช่วงวันที่กำหนด', href: '/admin/room-blocks', icon: Lock, color: 'bg-gradient-to-br from-red-500 to-red-600', note: 'จัดการการล็อคห้อง' },

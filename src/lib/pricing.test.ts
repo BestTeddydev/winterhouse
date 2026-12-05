@@ -20,6 +20,13 @@ describe('getDayType', () => {
   it('gives public holidays priority over weekends', () => {
     expect(getDayType(parseLocalDate('2030-04-13'))).toBe('holiday') // Songkran (Saturday)
   })
+
+  it('uses the holidays it is given instead of the built-in list', () => {
+    const managed = new Set(['2030-01-14'])
+    expect(getDayType(parseLocalDate('2030-01-14'), managed)).toBe('holiday') // Monday added by staff
+    expect(getDayType(parseLocalDate('2030-04-15'), managed)).toBe('weekday') // built-in Songkran, not in the list
+    expect(calculateRoomPriceRange(room(), parseLocalDate('2030-01-14'), parseLocalDate('2030-01-15'), managed).totalPrice).toBe(2000)
+  })
 })
 
 describe('getRoomPriceForDate', () => {
