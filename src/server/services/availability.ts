@@ -1,3 +1,4 @@
+import { classifyItems } from '@/lib/availabilityReply'
 import { OCCUPYING_STATUSES } from '@/lib/bookingStatus'
 import Booking from '@/models/Booking'
 import CampingBlock from '@/models/CampingBlock'
@@ -138,6 +139,33 @@ export async function assertAvailable({ rooms = [], campingBlocks = [] }: Invent
     }
     const lock = blockLocks.find((l: { campingBlockId: string }) => String(l.campingBlockId) === block._id)
     if (lock) throw conflict(`บล็อคกางเต๊นท์ ${block.name ?? block._id} ถูกล็อคไม่ให้จองในช่วงวันที่เลือก${reasonSuffix(lock)}`)
+  }
+}
+
+/**
+ * Every active room and camping block for a stay: free every night, booked, or locked by staff
+ * (staff's "ห้องว่าง" question in LINE). Same rules as assertAvailable, in one pass.
+ */
+export async function stayAvailability(range: StayRange) {
+  const lockOverlap = { isActive: true, $and: [{ startDate: { $lt: range.checkOut } }, { endDate: { $gt: range.checkIn } }] }
+  const [rooms, campingBlocks, bookings, roomLocks, blockLocks] = await Promise.all([
+    Room.find({ isActive: true }).select('name').lean().exec() as Promise<Array<{ _id: string; name?: string }>>,
+    CampingBlock.find({ isActive: true }).select('name').lean().exec() as Promise<Array<{ _id: string; name?: string }>>,
+    findOccupyingBookings(range),
+    RoomBlock.find(lockOverlap).select('roomId reason').lean().exec() as Promise<Array<{ roomId: string; reason?: string }>>,
+    CampingBlockBlock.find(lockOverlap).select('campingBlockId reason').lean().exec() as Promise<Array<{ campingBlockId: string; reason?: string }>>,
+  ])
+  return {
+    rooms: classifyItems(
+      rooms,
+      new Set(bookings.flatMap(bookingRoomIds)),
+      roomLocks.map((l) => ({ id: String(l.roomId), reason: l.reason }))
+    ),
+    campingBlocks: classifyItems(
+      campingBlocks,
+      new Set(bookings.flatMap(bookingCampingBlockIds)),
+      blockLocks.map((l) => ({ id: String(l.campingBlockId), reason: l.reason }))
+    ),
   }
 }
 

@@ -21,6 +21,7 @@ vi.mock('@/lib/stripe', async () => (await import('./mocks')).stripeMock)
 vi.mock('@/lib/line', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/line')>()),
   sendLineNotification: (await import('./mocks')).lineMock.sendLineNotification,
+  replyLineMessage: (await import('./mocks')).lineMock.replyLineMessage,
 }))
 
 vi.mock('@/lib/email', async (importOriginal) => ({

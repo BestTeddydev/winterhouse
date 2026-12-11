@@ -21,5 +21,8 @@ export const stripeMock = {
   closeCheckout: vi.fn(async (_id: string) => {}),
 }
 
-export const lineMock = { sendLineNotification: vi.fn(async (_n: unknown) => true) }
+export const lineMock = {
+  sendLineNotification: vi.fn(async (_n: unknown) => true),
+  replyLineMessage: vi.fn(async (_token: string, _text: string) => true),
+}
 export const emailMock = { sendEmailNotification: vi.fn(async (_n: unknown) => true) }

@@ -34,6 +34,9 @@ services:
       - LINE_CHANNEL_ACCESS_TOKEN=${LINE_CHANNEL_ACCESS_TOKEN}
       # Receives employee check-in/out notifications (owners get them if unset)
       - LINE_ADMIN_USER_ID=${LINE_ADMIN_USER_ID}
+      # Webhook: "ห้องว่าง ..." in the staff group
+      - LINE_MESSAGING_CHANNEL_SECRET=${LINE_MESSAGING_CHANNEL_SECRET}
+      - LINE_STAFF_GROUP_IDS=${LINE_STAFF_GROUP_IDS}
 
       # Stripe Payment Gateway
       - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}

@@ -1,8 +1,10 @@
+import { createHmac, timingSafeEqual } from 'crypto'
 import axios from 'axios'
 import { countNights } from '@/lib/bookingPrice'
 import { bookingNumber } from '@/lib/bookingDisplay'
 
 const LINE_MESSAGING_API_URL = 'https://api.line.me/v2/bot/message/push'
+const LINE_REPLY_API_URL = 'https://api.line.me/v2/bot/message/reply'
 
 export interface LineNotification {
   userId: string
@@ -39,6 +41,28 @@ export async function sendLineNotification({ userId, message }: LineNotification
     console.error('Error sending LINE notification:', error)
     throw error
   }
+}
+
+/** Answers a webhook event with its reply token (free: replies don't count towards the OA's message quota) */
+export async function replyLineMessage(replyToken: string, message: string) {
+  if (!process.env.LINE_CHANNEL_ACCESS_TOKEN) {
+    console.warn('LINE_CHANNEL_ACCESS_TOKEN is not set; skipping LINE reply')
+    return null
+  }
+  const response = await axios.post(
+    LINE_REPLY_API_URL,
+    { replyToken, messages: [{ type: 'text', text: message.slice(0, 5000) }] },
+    { headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.LINE_CHANNEL_ACCESS_TOKEN}` } }
+  )
+  return response.data
+}
+
+/** Whether `x-line-signature` is the base64 HMAC-SHA256 of the raw body with the Messaging API channel secret */
+export function verifyLineSignature(rawBody: string, signature: string | null, channelSecret: string): boolean {
+  if (!signature) return false
+  const expected = createHmac('sha256', channelSecret).update(rawBody).digest()
+  const given = Buffer.from(signature, 'base64')
+  return given.length === expected.length && timingSafeEqual(given, expected)
 }
 
 export function formatBookingNotification(booking: any) {

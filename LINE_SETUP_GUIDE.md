@@ -168,3 +168,30 @@ NODE_ENV=development
 ---
 
 **LINE Login ควรทำงานได้หลังจากแก้ไขแล้ว! 📱**
+
+## 💬 ถามห้องว่างในกลุ่มทีมงาน (LINE OA)
+
+พิมพ์ในกลุ่มทีมงานที่มี OA อยู่ แล้ว OA จะตอบกลับ (ใช้ reply จึงไม่เสียโควตาข้อความ):
+
+| พิมพ์ | ความหมาย |
+|---|---|
+| `ห้องว่าง` | คืนนี้ |
+| `ห้องว่าง พรุ่งนี้` | คืนพรุ่งนี้ |
+| `ห้องว่าง 20/12` หรือ `ห้องว่าง 20 ธ.ค.` | คืนวันที่ 20 ธ.ค. |
+| `ห้องว่าง 20/12-22/12` | เช็คอิน 20 ถึงเช็คเอาท์ 22 (2 คืน ต้องว่างทุกคืน) |
+
+ข้อความอื่น แชท 1:1 และกลุ่มอื่น OA จะไม่ตอบ
+
+### ตั้งค่าครั้งแรก
+
+1. **LINE Developers Console** → Provider → channel แบบ **Messaging API** (ตัวเดียวกับที่ออก `LINE_CHANNEL_ACCESS_TOKEN`)
+   - แท็บ Basic settings: คัดลอก **Channel secret** ไปใส่ `LINE_MESSAGING_CHANNEL_SECRET`
+     (อย่าใช้ `LINE_CHANNEL_SECRET` เดิม นั่นเป็นของ LINE Login คนละ channel)
+   - แท็บ Messaging API: Webhook URL = `https://<domain>/api/line/webhook` แล้วเปิด **Use webhook**
+   - เปิด **Allow bot to join group chats**
+2. **LINE Official Account Manager** → ตั้งค่า → การตอบกลับ: เปิด **Webhook** ไว้ ส่วน **แชท** เปิดไว้ได้ตามเดิม (แอดมินยังตอบลูกค้าเองได้)
+3. Deploy ด้วย `LINE_MESSAGING_CHANNEL_SECRET` (ยังไม่ต้องใส่ `LINE_STAFF_GROUP_IDS`) แล้วกด **Verify** ที่ Webhook URL ต้องขึ้น Success
+4. เชิญ OA เข้ากลุ่มทีมงาน (หรือถ้าอยู่ในกลุ่มแล้ว พิมพ์ `ห้องว่าง`) OA จะตอบ **Group ID** (ขึ้นต้นด้วย `C`)
+5. ใส่ Group ID ใน `LINE_STAFF_GROUP_IDS` (หลายกลุ่มคั่นด้วย `,`) แล้ว deploy ใหม่ จากนั้นพิมพ์ `ห้องว่าง` ในกลุ่มเพื่อทดสอบ
+
+ถ้า OA ไม่ตอบ: ดู log ของแอป ถ้าเจอ `signature verification failed` แปลว่า `LINE_MESSAGING_CHANNEL_SECRET` ไม่ใช่ secret ของ Messaging API channel
